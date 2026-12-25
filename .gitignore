@@ -1,0 +1,6 @@
+/port/relcs/reLCS
+/port/relcs/data/
+/port/relcs/saves/
+/port/relcs/vkcache/
+*.zip
+log*.txt

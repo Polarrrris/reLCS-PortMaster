@@ -1,0 +1,47 @@
+# reLCS-PortMaster
+
+[reLCS](https://github.com/Polarrrris/reLCS) (GTA: Liberty City Stories, decompiled from the PS2 version) with its Vulkan renderer, packaged as a PortMaster port. Played on the R36S (Mali-G31, dArkOS); other devices are untested.
+
+No game data is included. You need your own disc of the American PS2 version (SLUS-21423).
+
+## Requirements
+
+- aarch64 device with a Vulkan driver, SDL2 and glibc 2.38 or newer
+- about 2 GB of space
+
+## Install
+
+1. Download `relcs.zip` from [Releases](../../releases) and unzip it into `roms/ports/`, or install it with PortMaster through the [PortMaster-Ports](https://github.com/Polarrrris/PortMaster-Ports) source.
+2. Copy the files of your disc into `roms/ports/relcs/data/`, so that `SYSTEM.CNF` is in that folder. `MOVIES` can be left out.
+3. Start "GTA Liberty City Stories" from Ports.
+
+The game logic stays at 30 Hz and the frames in between are interpolated, up to the screen's refresh rate. The launcher uses the short shaders (`LCS_SIMPLE=1`). Every ten seconds the number of pictures a second is written to `relcs/log.txt`.
+
+On the R36S quiet streets reach the 60 pictures a second of the screen; busy ones run at about 48 to 57. `relcs/saves/settings.txt` is written at the first start; `highrate 0` there turns the interpolation off.
+
+`port/` has the port's files in the PortMaster repository layout. The program and the shaders compiled ahead are only in the release zip. `relcs/licenses/` holds the licenses of the libraries built into the program.
+
+## Coming from the older reLCS (`gtalcs`)
+
+The port based on the older reLCS is now [reLCS-Legacy-PortMaster](https://github.com/Polarrrris/reLCS-Legacy-PortMaster). This one is a different program: it reads the disc's files without conversion, and the converted files and saves of the older one don't work here. It has a folder and a start script of its own, so both can be installed.
+
+## Build from source
+
+```sh
+git clone https://github.com/Polarrrris/reLCS.git
+cd reLCS
+ARM64=1 ./build.sh
+cp build-arm64/reLCS /path/to/reLCS-PortMaster/port/relcs/	# aarch64-linux-gnu-strip makes it much smaller
+```
+
+This uses Docker with a Debian 13 cross compiler.
+
+## 繁體中文說明
+
+這是 [reLCS](https://github.com/Polarrrris/reLCS)（《GTA：Liberty City Stories》PS2 版的反編譯專案）的 PortMaster 掌機包，為 R36S 製作。不含遊戲資料，請自備美版 PS2 光碟（SLUS-21423）。
+
+**安裝**：從 [Releases](../../releases) 下載 `relcs.zip`，解壓縮到 `roms/ports/`（或透過 [PortMaster-Ports](https://github.com/Polarrrris/PortMaster-Ports) 來源用 PortMaster 安裝），再把光碟檔案複製到 `roms/ports/relcs/data/`（要看得到 `SYSTEM.CNF`，`MOVIES` 可省略），最後從 Ports 啟動。
+
+已在 R36S 上實際玩過，人車少的街道可達螢幕的每秒 60 張畫面，熱鬧的街道約 48 到 57 張；其他機型尚未測試。遊戲邏輯為每秒 30 次，中間的畫面由補幀產生；要關閉，把 `relcs/saves/settings.txt` 裡的 `highrate` 改成 `0`。
+
+舊版 reLCS（`gtalcs`）已改名為 [reLCS-Legacy-PortMaster](https://github.com/Polarrrris/reLCS-Legacy-PortMaster)。新版直接讀光碟檔案、不需轉檔；舊版轉換過的檔案與存檔不能用在新版，兩者可以同時安裝。

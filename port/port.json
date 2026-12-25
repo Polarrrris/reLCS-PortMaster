@@ -1,0 +1,35 @@
+{
+    "version": 2,
+    "name": "relcs.zip",
+    "items": [
+        "GTA Liberty City Stories.sh",
+        "relcs/"
+    ],
+    "items_opt": null,
+    "attr": {
+        "title": "Grand Theft Auto Liberty City Stories",
+        "porter": [
+            "Polarrrris"
+        ],
+        "desc": "Liberty City, 1998. Toni Cipriani is back in town after lying low for years, and the Leone family has work for him. The PS2 version, decompiled and running natively with a Vulkan renderer.",
+        "inst": "Copy all files of your own disc of the American PS2 version (SLUS-21423) to roms/ports/relcs/data, so that SYSTEM.CNF is in that folder. No conversion is needed. About 2 GB; the folder MOVIES can be left out.\n\nThe game needs a device with a Vulkan driver and glibc 2.38 or newer (dArkOS, for example).",
+        "genres": [
+            "action"
+        ],
+        "image": {
+            "screenshot": "relcs.screenshot.jpg",
+            "cover": null,
+            "thumbnail": null,
+            "video": null
+        },
+        "rtr": false,
+        "runtime": null,
+        "reqs": [
+            "vulkan"
+        ],
+        "arch": [
+            "aarch64"
+        ],
+        "min_glibc": "2.38"
+    }
+}
