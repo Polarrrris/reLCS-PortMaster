@@ -6,7 +6,10 @@ Thanks to the re3/reVC project, aap for librw, and the PortMaster team.
 
 ## Installation
 
-Copy all files of your own disc of the American PS2 version (SLUS-21423) into `ports/relcs/data/`, so that `SYSTEM.CNF` is in that folder. They take about 2 GB. The folder `MOVIES` can be left out, the movies aren't played.
+1. Copy the image of your own American PS2 disc (SLUS-21423) into `roms/ports/relcs/`: an `.iso` (4.0 GB) or a `.chd` (about 1.1 GB), with any file name.
+2. Start "GTA Liberty City Stories" from Ports. The first start makes the game's files from the image, which takes some minutes and needs 1.9 GB more. Then the game starts, and you can delete the image.
+
+If the card has no room for both, unpack the `.iso` on a computer instead (7-Zip can) and copy its files into `relcs/data/`, so that `SYSTEM.CNF` is in that folder. `MOVIES` can be left out.
 
 If there is no room for the radio (`AUDIO/MUSIC`, 0.9 GB), it can be on another partition: put `AUDIO/MUSIC` into a folder there and write the path of that folder into `relcs/data2.txt`.
 

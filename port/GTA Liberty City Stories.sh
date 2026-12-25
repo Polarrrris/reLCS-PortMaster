@@ -35,11 +35,12 @@ export LCS_RATE=1         # pictures a second, every ten seconds in log.txt
 export LCS_AUDIO_RATE=44100 LCS_AUDIO_BUFFER=4096   # what the sound mixer of the system has; two more blocks in reserve than SDL takes
 ulimit -c 0
 
+# No game files yet: they are taken from the player's PS2 disc, an .iso or .chd in this folder
 if [ ! -f "$LCS_DATA/DATA/MAIN.SCM" ] || { [ ! -d "$LCS_DATA/AUDIO/MUSIC" ] && [ ! -d "$LCS_DATA2/AUDIO/MUSIC" ]; }; then
-  pm_message "Missing game files. Copy the files of the PS2 disc to ports/relcs/data."
-  sleep 5
-  pm_finish
-  exit 1
+  source "$GAMEDIR/disc.sh"
+  DISC_ID=SLUS_214.23 DISC_MB=1810 DISC_TO="$LCS_DATA" DISC_LAST=DATA
+  disc_make() { "$GAMEDIR/ps2disc" files "$1" "$2" MOVIES; } # the movies aren't played
+  disc_import || { pm_finish; exit 1; }
 fi
 
 $GPTOKEYB "reLCS" &

@@ -12,8 +12,10 @@ No game data is included. You need your own disc of the American PS2 version (SL
 ## Install
 
 1. Download `relcs.zip` from [Releases](../../releases) and unzip it into `roms/ports/`, or install it with PortMaster through the [PortMaster-Ports](https://github.com/Polarrrris/PortMaster-Ports) source.
-2. Copy the files of your disc into `roms/ports/relcs/data/`, so that `SYSTEM.CNF` is in that folder. `MOVIES` can be left out.
-3. Start "GTA Liberty City Stories" from Ports.
+2. Copy the image of your own American PS2 disc (SLUS-21423) into `roms/ports/relcs/`: an `.iso` (4.0 GB) or a `.chd` (about 1.1 GB), with any file name.
+3. Start "GTA Liberty City Stories" from Ports. The first start makes the game's files from the image, which takes some minutes and needs 1.9 GB more. Then the game starts, and you can delete the image.
+
+If the card has no room for both, unpack the `.iso` on a computer instead (7-Zip can) and copy its files into `relcs/data/`, so that `SYSTEM.CNF` is in that folder. `MOVIES` can be left out.
 
 The game logic stays at 30 Hz and the frames in between are interpolated, up to the screen's refresh rate. The launcher uses the short shaders (`LCS_SIMPLE=1`). Every ten seconds the number of pictures a second is written to `relcs/log.txt`.
 

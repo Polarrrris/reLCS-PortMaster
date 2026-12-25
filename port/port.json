@@ -12,7 +12,7 @@
             "Polarrrris"
         ],
         "desc": "Liberty City, 1998. Toni Cipriani is back in town after lying low for years, and the Leone family has work for him. The PS2 version, decompiled and running natively with a Vulkan renderer.",
-        "inst": "Copy all files of your own disc of the American PS2 version (SLUS-21423) to roms/ports/relcs/data, so that SYSTEM.CNF is in that folder. No conversion is needed. About 2 GB; the folder MOVIES can be left out.\n\nThe game needs a device with a Vulkan driver and glibc 2.38 or newer (dArkOS, for example).",
+        "inst": "Copy the image (.iso or .chd) of your own American PS2 disc (SLUS-21423) to roms/ports/relcs and start the game. The first start makes the game's files from it, which takes some minutes and needs 1.9 GB more; then the image can be deleted.\n\nThe game needs a device with a Vulkan driver and glibc 2.38 or newer (dArkOS, for example).",
         "genres": [
             "action"
         ],
