@@ -19,7 +19,7 @@ If the card has no room for both, unpack the `.iso` on a computer instead (7-Zip
 
 The game logic stays at 30 Hz and the frames in between are interpolated, up to the screen's refresh rate. The game starts with the simple shaders; the full ones are much slower. Every ten seconds the number of pictures a second is written to `relcs/log.txt`.
 
-On the R36S quiet streets reach the 60 pictures a second of the screen; busy ones run at about 48 to 57. The menu has a page for the picture, Display, "PS2 Graphics": glow, colour filter, frame rate (30 turns the interpolation off), resolution, screen shape, and full or simple shaders. What was chosen there is in `relcs/saves/settings.txt`.
+On the R36S quiet streets reach the 60 pictures a second of the screen; busy ones run at about 48 to 57. The menu has two pages for the picture under Display. "PS2 Graphics": glow, colour filter and the rest of the PS2's picture. "Graphics": frame rate (30 turns the interpolation off), resolution, screen shape, and full or simple shaders. What was chosen there is in `relcs/saves/settings.txt`.
 
 `port/` has the port's files in the PortMaster repository layout. The program and the shaders compiled ahead are only in the release zip. `relcs/licenses/` holds the licenses of the libraries built into the program.
 
